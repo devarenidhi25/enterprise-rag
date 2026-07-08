@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Conda
+.envrc
+
+# Environment files
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Build
+dist/
+build/
+*.egg-info/
+
+# Data
+data/cache/
+data/embeddings/
+data/chunks/
+data/processed/
+
+# Vector DB
+qdrant_storage/
+
+# Models
+models/
+
+# Ollama cache
+ollama/
+
+# Docker
+*.pid
+
+# Jupyter
+.ipynb_checkpoints/
