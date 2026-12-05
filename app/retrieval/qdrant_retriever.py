@@ -11,6 +11,7 @@ from app.core.dependencies import (
 )
 from app.retrieval.models import SearchResult
 from app.vectorstore.client import QdrantConnectionError
+from qdrant_client.models import Filter, FieldCondition, MatchValue
 
 
 class QdrantRetriever:
@@ -28,6 +29,7 @@ class QdrantRetriever:
         self,
         query: str,
         top_k: int = 3,
+        source_document: str | None = None,
     ) -> list[SearchResult]:
 
         try:
@@ -37,6 +39,7 @@ class QdrantRetriever:
                 collection_name=self.store.collection_name,
                 query=query_vector,
                 limit=top_k,
+                query_filter=Filter(must=[FieldCondition(key="document", match=MatchValue(value=source_document))]) if source_document else None,
             )
         except Exception as exc:  # pragma: no cover - defensive path
             raise QdrantConnectionError(
