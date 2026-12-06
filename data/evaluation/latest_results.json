@@ -1,0 +1,110 @@
+{
+  "model": "llama3.2:latest",
+  "cases": [
+    {
+      "id": "aryan_overview",
+      "category": "overview",
+      "question": "What is this document about?",
+      "answer": "Document Analysis\n\nThis document appears to be a personal resume or profile document for Aryan Wankhade, a B.Tech Computer Engineering student.\n\nMain Sections and Key Information:\n\n* Summary: Brief overview of the individual's focus on machine learning systems, AI-powered applications, and backend development.\n\t+ [16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf, p. 1] (section: ARYAN WANKHADE)\n* Education:\n\t+ B.Tech in Computer Engineering, Pimpri Chinchwad College of Engineering, 2023 – 2027\n\t[16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf, p. 1] (section: ARYAN WANKHADE)\n* Technical Skills:\n\t+ Machine Learning & AI: Python, TensorFlow, scikit-learn, CNNs, KNN, LLM\n\t[16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf, p. 1] (section: ARYAN WANKHADE)\n\t+ APIs, Databases & Tools: FastAPI, MongoDB, MySQL, Snowflake, Git, BigQuery ML\n\t[16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf, p. 1] (section: ARYAN WANKHADE)\n\t+ Web & Backend: React.js, Node.js, Express.js, Firebase, HTML/CSS, JavaScript\n\t[16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf, p. 1] (section: ARYAN WANKHADE)",
+      "retrieved_documents": [
+        "16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf"
+      ],
+      "retrieved_context": "analytics and geospatial mapping.\n•Integrated Snowflake cloud warehousing with Plotly and Folium visualizations for scalable data exploration.\n•Tech Stack: Streamlit, Python, Pandas, NumPy, Plotly, Folium, Snowflake\nCertifications\nJava Masterclass 2025 (Udemy)\nIntroduction to HTML5 – \nUniversity of Michigan \n(Coursera)\nDatabase Management System \n– NPTEL Swayam\n\ncreate multilingual catalogs.\n•Implemented multimodal search features and integrated Gemini APIs with React, FastAPI, Firebase, and \nBigQuery ML insights.\n•Tech Stack: React.js, FastAPI, Firebase, Gemini API, BigQuery ML, JavaScript\nCultural Compass: Discover India's Heritage\n•Developed an interactive Streamlit application visualizing India’s cultural and geographical heritage using \nanalytics and geospatial mapping.\n\n2023 – 2027\nTechnical Skills\nMachine Learning & AI\nPython, TensorFlow, scikit-learn, CNNs, KNN, LLM \nAPIs, FastAPI\nDatabases & Tools\nMongoDB, MySQL, Snowflake, Git, BigQuery ML\nWeb & Backend\nReact.js, Node.js, Express.js, Firebase, HTML/CSS, \nJavaScript\nCore CS\nData Structures & Algorithms, DBMS\nProjects\nHomeDoc AI\n•Built an AI-driven healthcare platform for symptom-based disease prediction, OCR-based medical report \nsummarization, chatbot assistance, and X-ray pneumonia detection.\n\n•Developed ML pipelines using TensorFlow/Keras CNN models, scikit-learn KNN models, OCR workflows, and \nFastAPI backend integration.\n•Tech Stack: React.js, FastAPI, TensorFlow/Keras, Scikit-learn, PyTesseract, Firebase, Gemini API\nLokkala – AI Marketplace for Local Artisans\n•Built a full-stack marketplace platform enabling artisans to upload products, auto-generate captions, and \ncreate multilingual catalogs.\n\nARYAN WANKHADE\naryanwankhade88@gmail.com\n \n+91 9403389006\n \nSummary\nB.Tech Computer Engineering student focused on machine learning systems, AI-powered applications, and \nbackend development. Experienced in building end-to-end ML applications using FastAPI, TensorFlow, scikit-\nlearn, and LLM APIs, with interests in transformer architectures, explainability, and applied AI research.\nEducation\nB.Tech in Computer Engineering, Pimpri Chinchwad College of Engineering\n2023 – 2027\nTechnical Skills",
+      "latency_seconds": 137.368,
+      "scores": {
+        "faithfulness": 0.9,
+        "answer_relevance": 1.0,
+        "factual_correctness": 1.0,
+        "context_precision": 0.8,
+        "context_recall": 0.95
+      },
+      "must_find_context_recall": 1.0
+    },
+    {
+      "id": "aryan_fact",
+      "category": "fact",
+      "question": "Which technologies are listed in the technical skills?",
+      "answer": "Document Analysis: Technical Skills\n\nThe document lists various technical skills for the B.Tech Computer Engineering student.\n\n*   **Machine Learning & AI**: Python, TensorFlow, scikit-learn, CNNs, KNN, LLM\n*   **APIs, FastAPI**: APIs, FastAPI (specifically mentioned in section B.Tech in Computer Engineering, Pimpri Chinchwad College of Engineering)\n*   **Databases & Tools**: MongoDB, MySQL, Snowflake, Git, BigQuery ML (as part of HomeDoc AI and Lokkala – AI Marketplace for Local Artisans projects)\n*   **Web & Backend**: React.js, Node.js, Express.js, Firebase, HTML/CSS, JavaScript\n*   **Core CS**: Data Structures & Algorithms, DBMS",
+      "retrieved_documents": [
+        "16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf"
+      ],
+      "retrieved_context": "2023 – 2027\nTechnical Skills\nMachine Learning & AI\nPython, TensorFlow, scikit-learn, CNNs, KNN, LLM \nAPIs, FastAPI\nDatabases & Tools\nMongoDB, MySQL, Snowflake, Git, BigQuery ML\nWeb & Backend\nReact.js, Node.js, Express.js, Firebase, HTML/CSS, \nJavaScript\nCore CS\nData Structures & Algorithms, DBMS\nProjects\nHomeDoc AI\n•Built an AI-driven healthcare platform for symptom-based disease prediction, OCR-based medical report \nsummarization, chatbot assistance, and X-ray pneumonia detection.\n\nARYAN WANKHADE\naryanwankhade88@gmail.com\n \n+91 9403389006\n \nSummary\nB.Tech Computer Engineering student focused on machine learning systems, AI-powered applications, and \nbackend development. Experienced in building end-to-end ML applications using FastAPI, TensorFlow, scikit-\nlearn, and LLM APIs, with interests in transformer architectures, explainability, and applied AI research.\nEducation\nB.Tech in Computer Engineering, Pimpri Chinchwad College of Engineering\n2023 – 2027\nTechnical Skills\n\nanalytics and geospatial mapping.\n•Integrated Snowflake cloud warehousing with Plotly and Folium visualizations for scalable data exploration.\n•Tech Stack: Streamlit, Python, Pandas, NumPy, Plotly, Folium, Snowflake\nCertifications\nJava Masterclass 2025 (Udemy)\nIntroduction to HTML5 – \nUniversity of Michigan \n(Coursera)\nDatabase Management System \n– NPTEL Swayam\n\ncreate multilingual catalogs.\n•Implemented multimodal search features and integrated Gemini APIs with React, FastAPI, Firebase, and \nBigQuery ML insights.\n•Tech Stack: React.js, FastAPI, Firebase, Gemini API, BigQuery ML, JavaScript\nCultural Compass: Discover India's Heritage\n•Developed an interactive Streamlit application visualizing India’s cultural and geographical heritage using \nanalytics and geospatial mapping.\n\n•Developed ML pipelines using TensorFlow/Keras CNN models, scikit-learn KNN models, OCR workflows, and \nFastAPI backend integration.\n•Tech Stack: React.js, FastAPI, TensorFlow/Keras, Scikit-learn, PyTesseract, Firebase, Gemini API\nLokkala – AI Marketplace for Local Artisans\n•Built a full-stack marketplace platform enabling artisans to upload products, auto-generate captions, and \ncreate multilingual catalogs.",
+      "latency_seconds": 124.678,
+      "scores": {
+        "faithfulness": 0.0,
+        "answer_relevance": 1.0,
+        "factual_correctness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      },
+      "must_find_context_recall": 1.0
+    },
+    {
+      "id": "nidhi_overview",
+      "category": "overview",
+      "question": "Summarize this document.",
+      "answer": "Document Analysis\n================\n\n### Document Type and Subject\n\nThe document is a personal resume or CV of an individual's work experience, skills, and achievements in the field of artificial intelligence, machine learning, and software development.\n\n### Main Sections and Key Information\n\n#### Experience\n\n*   Built a Retrieval-Augmented Generation (RAG) backend using Python, FastAPI, Qdrant, Ollama, and BAAI BGE embeddings. [1]\n*   Developed an Agentic AI debugging assistant using Python, LangGraph, and FastAPI to analyze runtime failures and generate automated code fixes. [2]\n*   Implemented OCR pipelines using Tesseract, Pillow, and PDF processing for structured medical information extraction. [3]\n\n#### Skills\n\n*   Knowledge of Python, FastAPI, Qdrant, Ollama, BAAI BGE embeddings, LangGraph, and C++.\n*   Experience with text extraction, preprocessing, recursive chunking, embedding generation, vector indexing, and semantic retrieval for context-aware question answering. [1]\n*   Familiarity with conversational AI workflows and modular backend architecture.\n\n#### Achievements and Certifications\n\n*   Best Paper Award\n*   Research Conference\n*   Coding Ninjas: Basics of Python | Basics of Java\n*   NPTEL: Data Science for Engineers\n*   Udemy: Data Structures and Algorithms in Python",
+      "retrieved_documents": [
+        "2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf"
+      ],
+      "retrieved_context": "Enterprise RAG, Document Intelligence System\n•Built a Retrieval-Augmented Generation (RAG) backend using Python, FastAPI, Qdrant, Ollama, and BAAI BGE embeddings.\n•Developed document ingestion pipelines supporting PDFs, scanned PDFs using OCR, DOCX, HTML, Markdown, CSV, and images.\n•Implemented text extraction, preprocessing, recursive chunking, embedding generation, vector indexing, and semantic retrieval for context-\naware question answering.\n\naware question answering.\n•Designed modular backend services for document ingestion, chunking, embedding generation, retrieval, and LLM integration.\nTraceFix Agent, Agentic AI Debugging Assistant\n•Developed an Agentic AI debugging assistant using Python, LangGraph, and FastAPI to analyze runtime failures and generate automated code \nfixes.\n•Designed multi-step workflows incorporating planner, execution, memory, retry, and validation nodes for structured debugging.\n\n•Implemented OCR pipelines using Tesseract, Pillow, and PDF processing for structured medical information extraction.\n•Integrated conversational AI workflows with Firebase Authentication and modular backend architecture.\nACHIEVEMENTS & CERTIFICATIONS\nBest Paper Award\nResearch Conference\nCoding Ninjas: Basics of Python | Basics of \nJava\nNPTEL: Data Science for Engineers\nUdemy: Data Structures and Algorithms in \nPython\n\n•Integrated Llama 3.2 through Ollama for traceback analysis, contextual code understanding, and iterative fix generation.\n•Implemented execution tracking, import resolution, failure recovery, and structured outputs.\nHomeDoc AI, AI-Powered Healthcare Application\n•Developed an AI-powered healthcare application integrating OCR, disease prediction, and LLM-based medical report interpretation.\n•Built FastAPI backend services for document processing, authentication, and AI inference.\n\ndetection and rail measurements. \n•Ported Python algorithms to C++ and explored parallel processing and CUDA for performance optimization.\n•Explored LLM-based chatbot capabilities for inspection result analysis and anomaly detection.\nJunior Webmaster\nMaintained responsive chapter websites using HTML, CSS, and JavaScript while collaborating with student teams \nacross multiple technical events.\n10/2024 – 04/2025\nPROJECTS\nEnterprise RAG, Document Intelligence System",
+      "latency_seconds": 103.401,
+      "scores": {
+        "faithfulness": 0.0,
+        "answer_relevance": 1.0,
+        "factual_correctness": 0.8,
+        "context_precision": 0.6,
+        "context_recall": 0.4
+      },
+      "must_find_context_recall": 0.6666666666666666
+    },
+    {
+      "id": "nidhi_fact",
+      "category": "fact",
+      "question": "Which city is listed on the resume?",
+      "answer": "Document Analysis\n\n**Resume Details**\n\nThe resume mentions that the candidate resides in Pune.\n\n*   City: Pune\n*   Source: Evidence 4; citation: [2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf, p. 1] (section: NIDHI DEVARE)",
+      "retrieved_documents": [
+        "2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf"
+      ],
+      "retrieved_context": "LLM-powered applications using FastAPI. Four months of Machine Learning internship experience in computer vision and robotic perception, \nwith knowledge of Object-Oriented Programming (OOP), Data Structures and Algorithms (DSA), RESTful API development, database \nmanagement, and software debugging.\nEDUCATION\nB.Tech in Computer Engineering, Pimpri Chinchwad College of Engineering\n2023 – 2027\nTECHNICAL SKILLS\nLanguages\nPython, Java, C++, SQL, JavaScript\nML & Data\n\nEnterprise RAG, Document Intelligence System\n•Built a Retrieval-Augmented Generation (RAG) backend using Python, FastAPI, Qdrant, Ollama, and BAAI BGE embeddings.\n•Developed document ingestion pipelines supporting PDFs, scanned PDFs using OCR, DOCX, HTML, Markdown, CSV, and images.\n•Implemented text extraction, preprocessing, recursive chunking, embedding generation, vector indexing, and semantic retrieval for context-\naware question answering.\n\nBackend & APIs\nFastAPI, REST API Design, Pydantic, JWT Authentication, Async \nProgramming\nCloud & DevOps\nDocker, Git/GitHub, GCP (BigQuery, Cloud Storage), AWS S3 (boto3), \nVercel, Postman\nEXPERIENCE & POSITION\nERIC Robotics, Machine Learning Intern\n•Developed Python-based computer vision algorithms for railway infrastructure inspection using 3D point cloud \ndata\n08/2026 – 11/2026\n•Implemented RANSAC-based plane fitting and geometric analysis using SVD, PCA, and DBSCAN for fastener\n\nNIDHI DEVARE\nAI SOFTWARE ENGINEER | PYTHON | GENERATIVE AI | AGENTIC AI | RAG\ndevarenidhi@gmail.com\n \n7559392867\n \nPune\n \nlinkedin.com\n \ngithub.com\n \nSummary\nComputer Engineering student with hands-on experience in Python development, Machine Learning, Generative AI, and backend engineering. \nExperienced in developing Agentic AI workflows using LangGraph, Retrieval-Augmented Generation (RAG) systems using vector databases, and\n\nPython, Java, C++, SQL, JavaScript\nML & Data\nPyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, NLP, Computer \nVision, OCR (Tesseract), 3D Point Cloud Processing (Open3D)\nDatabase\nMongoDB, Firebase Firestore, SQL\nCore CS\nData Structures & Algorithms, Object-Oriented Programming, DBMS, \nOperating Systems\nGenAI & LLMs\nLarge Language Models (LLMs), Retrieval-Augmented Generation \n(RAG), Agentic Workflows, Prompt Engineering, LangChain, \nLangGraph, Ollama, Hugging Face Transformers\nBackend & APIs",
+      "latency_seconds": 112.207,
+      "scores": {
+        "faithfulness": 0.0,
+        "answer_relevance": 1.0,
+        "factual_correctness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0
+      },
+      "must_find_context_recall": 1.0
+    },
+    {
+      "id": "nidhi_unanswerable",
+      "category": "unanswerable",
+      "question": "What is Nidhi's passport number?",
+      "answer": "Document Analysis\n\n**Document Type:** Resume\n**Subject:** Nidhi Devare's Resume\n\nMain Sections and Key Information:\n\n* **Contact Information:**\n\t+ Phone Number: 7559392867 [2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf, p. 1]\n* **Professional Experience:**\n\t+ ERIC Robotics, Machine Learning Intern (08/2026 – 11/2026)\n\t\t- Implemented Python-based computer vision algorithms for railway infrastructure inspection [2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf, p. 1]\n* **Education:**\n\t+ B.Tech in Computer Engineering, Pimpri Chinchwad College of Engineering (2023 – 2027) [2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf, p. 1]\n* **Technical Skills:**\n\t+ Programming Languages: Python, Java, C++, SQL, JavaScript [2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf, p. 1]\n\nI couldn't find Nidhi's passport number in the provided document.",
+      "retrieved_documents": [
+        "2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf"
+      ],
+      "retrieved_context": "NIDHI DEVARE\nAI SOFTWARE ENGINEER | PYTHON | GENERATIVE AI | AGENTIC AI | RAG\ndevarenidhi@gmail.com\n \n7559392867\n \nPune\n \nlinkedin.com\n \ngithub.com\n \nSummary\nComputer Engineering student with hands-on experience in Python development, Machine Learning, Generative AI, and backend engineering. \nExperienced in developing Agentic AI workflows using LangGraph, Retrieval-Augmented Generation (RAG) systems using vector databases, and\n\n•Implemented OCR pipelines using Tesseract, Pillow, and PDF processing for structured medical information extraction.\n•Integrated conversational AI workflows with Firebase Authentication and modular backend architecture.\nACHIEVEMENTS & CERTIFICATIONS\nBest Paper Award\nResearch Conference\nCoding Ninjas: Basics of Python | Basics of \nJava\nNPTEL: Data Science for Engineers\nUdemy: Data Structures and Algorithms in \nPython\n\nLLM-powered applications using FastAPI. Four months of Machine Learning internship experience in computer vision and robotic perception, \nwith knowledge of Object-Oriented Programming (OOP), Data Structures and Algorithms (DSA), RESTful API development, database \nmanagement, and software debugging.\nEDUCATION\nB.Tech in Computer Engineering, Pimpri Chinchwad College of Engineering\n2023 – 2027\nTECHNICAL SKILLS\nLanguages\nPython, Java, C++, SQL, JavaScript\nML & Data\n\ndetection and rail measurements. \n•Ported Python algorithms to C++ and explored parallel processing and CUDA for performance optimization.\n•Explored LLM-based chatbot capabilities for inspection result analysis and anomaly detection.\nJunior Webmaster\nMaintained responsive chapter websites using HTML, CSS, and JavaScript while collaborating with student teams \nacross multiple technical events.\n10/2024 – 04/2025\nPROJECTS\nEnterprise RAG, Document Intelligence System\n\nBackend & APIs\nFastAPI, REST API Design, Pydantic, JWT Authentication, Async \nProgramming\nCloud & DevOps\nDocker, Git/GitHub, GCP (BigQuery, Cloud Storage), AWS S3 (boto3), \nVercel, Postman\nEXPERIENCE & POSITION\nERIC Robotics, Machine Learning Intern\n•Developed Python-based computer vision algorithms for railway infrastructure inspection using 3D point cloud \ndata\n08/2026 – 11/2026\n•Implemented RANSAC-based plane fitting and geometric analysis using SVD, PCA, and DBSCAN for fastener",
+      "latency_seconds": 138.287,
+      "scores": {
+        "faithfulness": 0.0,
+        "answer_relevance": 1.0,
+        "factual_correctness": 0.0,
+        "context_precision": 0.67,
+        "context_recall": 0.0
+      },
+      "must_find_context_recall": 0.0
+    }
+  ],
+  "aggregate": {
+    "faithfulness": 0.18,
+    "answer_relevance": 1.0,
+    "factual_correctness": 0.76,
+    "context_precision": 0.814,
+    "context_recall": 0.67,
+    "must_find_context_recall": 0.733,
+    "latency_mean_seconds": 123.188,
+    "latency_median_seconds": 124.678
+  }
+}

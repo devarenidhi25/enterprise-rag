@@ -1,0 +1,7 @@
+[
+  {"id":"aryan_overview","file":"data/raw/16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf","question":"What is this document about?","reference":"Aryan Wankhade's resume. It describes computer engineering education, machine learning and AI skills, projects, experience, and certifications.","must_find":["ARYAN WANKHADE","computer engineering","machine learning"],"category":"overview"},
+  {"id":"aryan_fact","file":"data/raw/16bd30e1-f915-40ea-9dab-ff36ed14e3ee.pdf","question":"Which technologies are listed in the technical skills?","reference":"Python, TensorFlow, scikit-learn, CNNs, KNN, LLM APIs, and FastAPI are listed.","must_find":["Python","TensorFlow","scikit-learn"],"category":"fact"},
+  {"id":"nidhi_overview","file":"data/raw/2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf","question":"Summarize this document.","reference":"Nidhi Devare's resume describes computer engineering, AI and backend experience, including Python, machine learning, generative and agentic AI, RAG, projects, and achievements.","must_find":["NIDHI DEVARE","Python","RAG"],"category":"overview"},
+  {"id":"nidhi_fact","file":"data/raw/2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf","question":"Which city is listed on the resume?","reference":"Pune.","must_find":["Pune"],"category":"fact"},
+  {"id":"nidhi_unanswerable","file":"data/raw/2d4d66d2-740b-4dec-8e27-061c6981d95e.pdf","question":"What is Nidhi's passport number?","reference":"The resume does not provide a passport number.","must_find":[],"category":"unanswerable"}
+]
