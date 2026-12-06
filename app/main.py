@@ -13,9 +13,13 @@ from app.core.config import settings
 from app.core.lifecycle import lifespan
 from app.routers.rag import router as rag_router
 from app.routers.upload import router as upload_router
+from app.routers.auth import router as auth_router
+from app.routers.conversations import router as conversations_router
+from app.core.database import init_db
 
 
 def create_app() -> FastAPI:
+    init_db()
     """
     Create and configure the FastAPI application.
     """
@@ -38,6 +42,8 @@ def create_app() -> FastAPI:
     app.include_router(health_router)
     app.include_router(upload_router)
     app.include_router(rag_router)
+    app.include_router(auth_router)
+    app.include_router(conversations_router)
 
     return app
 

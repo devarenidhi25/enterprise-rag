@@ -97,7 +97,7 @@ class QdrantStore:
 
             point_id = hashlib.md5(
 
-                f"{record.source_document}_{record.chunk_id}".encode()
+                f"{record.document_id or record.source_document}_{record.record_type}_{record.chunk_id}".encode()
 
             ).hexdigest()
 
@@ -118,6 +118,10 @@ class QdrantStore:
                         "text": record.text,
 
                         "dimension": record.dimension,
+                        "document_id": record.document_id,
+                        "page_number": record.page_number,
+                        "section": record.section,
+                        "record_type": record.record_type,
 
                     },
 
@@ -134,3 +138,10 @@ class QdrantStore:
         )
 
         print(f"Indexed {len(points)} vectors.")
+
+    def delete_document(self, document_id: str) -> None:
+        from qdrant_client.models import Filter, FieldCondition, MatchValue
+        self.client.delete(
+            collection_name=self.collection_name,
+            points_selector=Filter(must=[FieldCondition(key="document_id", match=MatchValue(value=document_id))]),
+        )

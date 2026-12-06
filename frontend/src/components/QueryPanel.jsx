@@ -2,7 +2,35 @@ import { useState } from "react";
 import { AlertCircle, FileText, Loader2, Send, Sparkles } from "lucide-react";
 import { queryRag } from "../services/api";
 
-export function QueryPanel() {
+function InlineMarkdown({ text }) {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g).filter(Boolean).map((part, index) => {
+    if (part.startsWith("**") && part.endsWith("**")) return <strong key={index}>{part.slice(2, -2)}</strong>;
+    if (part.startsWith("*") && part.endsWith("*")) return <em key={index}>{part.slice(1, -1)}</em>;
+    if (part.startsWith("`") && part.endsWith("`")) return <code key={index}>{part.slice(1, -1)}</code>;
+    return part;
+  });
+}
+
+function MarkdownAnswer({ content }) {
+  const lines = content.replace(/\\([*_#`])/g, "$1").split(/\r?\n/);
+  const blocks = [];
+  let list = [];
+  const flush = () => { if (list.length) { blocks.push(<ul key={`list-${blocks.length}`}>{list}</ul>); list = []; } };
+  lines.forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line) { flush(); return; }
+    const heading = line.match(/^(#{1,3})\s+(.+)$/);
+    const bullet = line.match(/^(?:[-*•])\s+(.+)$/);
+    const numbered = line.match(/^\d+[.)]\s+(.+)$/);
+    if (heading) { flush(); blocks.push(<h3 key={`h-${i}`}><InlineMarkdown text={heading[2]} /></h3>); }
+    else if (bullet || numbered) list.push(<li key={`li-${i}`}><InlineMarkdown text={(bullet || numbered)[1]} /></li>);
+    else { flush(); blocks.push(<p key={`p-${i}`}><InlineMarkdown text={line} /></p>); }
+  });
+  flush();
+  return <div className="markdown-answer">{blocks}</div>;
+}
+
+export function QueryPanel({ documentId }) {
   const [question, setQuestion] = useState("");
   const [topK, setTopK] = useState(3);
   const [isLoading, setIsLoading] = useState(false);
@@ -21,7 +49,7 @@ export function QueryPanel() {
     setError(null);
 
     try {
-      const response = await queryRag(trimmed, topK);
+      const response = await queryRag(trimmed, topK, documentId);
       setResult(response);
     } catch (err) {
       setError(err.message || "Failed to query the RAG pipeline.");
@@ -41,7 +69,7 @@ export function QueryPanel() {
 
       <div className="chat-history" aria-live="polite">
       {!result && !isLoading && !error && <div className="chat-welcome"><Sparkles size={22}/><h3>Ask your documents anything</h3><p>Get a clear answer grounded in the documents you have indexed.</p></div>}
-      {result && <><div className="chat-user-message">{result.question}</div><div className="chat-answer"><div className="answer-label">Answer</div><p className="answer-text">{result.answer}</p></div></>}
+      {result && <><div className="chat-user-message">{result.question}</div><div className="chat-answer"><div className="answer-label">Answer</div><MarkdownAnswer content={result.answer} /></div></>}
       {isLoading && <div className="chat-answer"><Loader2 className="spin" size={18}/> Looking through your documents…</div>}
       </div>
       <form className="query-form chat-composer" onSubmit={handleSubmit}>
@@ -85,7 +113,7 @@ export function QueryPanel() {
         <div className="answer-section" aria-live="polite">
           <div className="answer-box">
             <div className="answer-label">Answer</div>
-            <p className="answer-text">{result.answer}</p>
+            <MarkdownAnswer content={result.answer} />
           </div>
 
           <h3 className="sources-heading">

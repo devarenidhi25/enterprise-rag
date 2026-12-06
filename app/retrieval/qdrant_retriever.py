@@ -30,6 +30,7 @@ class QdrantRetriever:
         query: str,
         top_k: int = 3,
         source_document: str | None = None,
+        document_id: str | None = None,
     ) -> list[SearchResult]:
 
         try:
@@ -39,7 +40,7 @@ class QdrantRetriever:
                 collection_name=self.store.collection_name,
                 query=query_vector,
                 limit=top_k,
-                query_filter=Filter(must=[FieldCondition(key="document", match=MatchValue(value=source_document))]) if source_document else None,
+                query_filter=(Filter(must=[FieldCondition(key="document_id", match=MatchValue(value=document_id)), FieldCondition(key="record_type", match=MatchValue(value="chunk"))]) if document_id else (Filter(must=[FieldCondition(key="document", match=MatchValue(value=source_document))]) if source_document else None)),
             )
         except Exception as exc:  # pragma: no cover - defensive path
             raise QdrantConnectionError(
@@ -58,6 +59,9 @@ class QdrantRetriever:
                     source_document=payload["document"],
                     text=payload["text"],
                     score=float(point.score),
+                    document_id=payload.get("document_id"),
+                    page_number=payload.get("page_number"),
+                    section=payload.get("section"),
                 )
             )
 

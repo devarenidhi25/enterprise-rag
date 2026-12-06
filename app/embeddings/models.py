@@ -22,3 +22,8 @@ class EmbeddingRecord(BaseModel):
     embedding: list[float]
 
     dimension: int
+
+    document_id: str | None = None
+    page_number: int | None = None
+    section: str | None = None
+    record_type: str = "chunk"

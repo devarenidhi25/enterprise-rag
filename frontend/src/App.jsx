@@ -1,73 +1,18 @@
 import { useEffect, useState } from "react";
 import { Header } from "./components/Header";
 import { LandingPage } from "./components/LandingPage";
-import { UploadPanel } from "./components/UploadPanel";
-import { QueryPanel } from "./components/QueryPanel";
-import { checkHealth } from "./services/api";
+import { AuthPage } from "./components/AuthPage";
+import { ChatWorkspace } from "./components/ChatWorkspace";
+import { authenticate, currentUser, logout } from "./services/api";
 
-export default function App() {
-  const [activeView, setActiveView] = useState("landing");
-  const [uploadedFiles, setUploadedFiles] = useState([]);
-  const [health, setHealth] = useState({ status: "checking", detail: "" });
-
-  useEffect(() => {
-    let cancelled = false;
-
-    async function loadHealth() {
-      try {
-        const data = await checkHealth();
-        if (!cancelled) {
-          setHealth({
-            status: data.status === "healthy" ? "healthy" : "offline",
-            detail: `${data.application} v${data.version}`,
-          });
-        }
-      } catch (err) {
-        if (!cancelled) {
-          setHealth({
-            status: "offline",
-            detail: err.message,
-          });
-        }
-      }
-    }
-
-    loadHealth();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  function handleUploadSuccess(uploadResponse) {
-    setUploadedFiles((prev) => [uploadResponse, ...prev]);
-  }
-
-  return (
-    <div className="app-shell">
-      <Header activeView={activeView} onNavigate={setActiveView} health={health} />
-
-      <main className="main-content">
-        <div className="container">
-          {activeView === "landing" ? (
-            <LandingPage onOpenWorkspace={() => setActiveView("workspace")} />
-          ) : (
-            <div>
-              <div className="workspace-header">
-                <h1 className="workspace-title">Document Q&amp;A Workspace</h1>
-                  <p className="workspace-subtitle">Add a document, then chat with your knowledge base.</p>
-              </div>
-
-              <div className="workspace-grid">
-                <UploadPanel
-                  uploadedFiles={uploadedFiles}
-                  onUploadSuccess={handleUploadSuccess}
-                />
-                <QueryPanel />
-              </div>
-            </div>
-          )}
-        </div>
-      </main>
-    </div>
-  );
+export default function App(){
+  const [view,setView]=useState("landing"),[authMode,setAuthMode]=useState("login"),[user,setUser]=useState(null),[authError,setAuthError]=useState(""),[busy,setBusy]=useState(false),[checking,setChecking]=useState(true);
+  useEffect(()=>{let alive=true;currentUser().then(u=>{if(alive){setUser(u);setView("workspace");}}).catch(()=>{}).finally(()=>alive&&setChecking(false));const expired=()=>{setUser(null);setView("login");setAuthError("Your session expired. Sign in again to continue.");};window.addEventListener("session-expired",expired);return()=>{alive=false;window.removeEventListener("session-expired",expired);};},[]);
+  function openAuth(mode){setAuthMode(mode);setAuthError("");setView(mode);}
+  async function submitAuth(email,password){setBusy(true);setAuthError("");try{const u=await authenticate(authMode,email,password);setUser(u);setView("workspace");}catch(e){setAuthError(e.message);}finally{setBusy(false);}}
+  async function signOut(){try{await logout();}catch(e){setAuthError(e.message);}finally{setUser(null);setView("landing");}}
+  if(checking)return <div className="boot-screen"><div className="boot-mark"/><span>Preparing your workspace</span></div>;
+  if(view==="workspace")return user?<ChatWorkspace user={user} onLogout={signOut} onSessionExpired={()=>openAuth("login")}/>:<AuthPage mode="login" onMode={openAuth} onSubmit={submitAuth} onBack={()=>setView("landing")} error={authError} busy={busy}/>;
+  if(view==="login"||view==="register")return <><Header activeView="auth" onNavigate={setView} onAuth={openAuth} user={user}/><AuthPage mode={view} onMode={openAuth} onSubmit={submitAuth} onBack={()=>setView("landing")} error={authError} busy={busy}/></>;
+  return <><Header activeView="landing" onNavigate={setView} onAuth={openAuth} user={user}/><main><LandingPage onOpenWorkspace={()=>user?setView("workspace"):openAuth("register")} onLogin={()=>openAuth("login")} onRegister={()=>openAuth("register")}/></main></>;
 }

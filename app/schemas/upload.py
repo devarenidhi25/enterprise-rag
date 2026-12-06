@@ -18,3 +18,5 @@ class UploadResponse(BaseModel):
     file_size: int
     content_type: str
     message: str
+    document_id: str | None = None
+    indexed_chunks: int = 0

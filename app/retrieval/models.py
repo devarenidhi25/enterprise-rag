@@ -20,3 +20,6 @@ class SearchResult(BaseModel):
     text: str
 
     score: float
+    document_id: str | None = None
+    page_number: int | None = None
+    section: str | None = None

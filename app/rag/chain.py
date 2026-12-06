@@ -10,6 +10,9 @@ from app.generation.prompt_builder import PromptBuilder
 from app.rag.models import RAGResponse
 from app.retrieval.qdrant_retriever import QdrantRetriever
 from app.vectorstore.client import QdrantConnectionError
+from pathlib import Path
+import json
+from app.core.paths import PROCESSED_DIR
 
 
 class RAGChain:
@@ -29,12 +32,15 @@ class RAGChain:
         self,
         question: str,
         top_k: int = 3,
+        document_id: str | None = None,
+        conversation_history: list[dict[str, str]] | None = None,
     ) -> RAGResponse:
 
         try:
             retrieved = self.retriever.retrieve(
                 query=question,
                 top_k=top_k,
+                document_id=document_id,
             )
         except QdrantConnectionError as exc:
             return RAGResponse(
@@ -43,9 +49,16 @@ class RAGChain:
                 retrieved_chunks=[],
             )
 
+        summary = None
+        if document_id:
+            manifest = PROCESSED_DIR / f"{document_id}.json"
+            if manifest.exists():
+                summary = json.loads(manifest.read_text(encoding="utf-8")).get("summary")
         prompt = self.prompt_builder.build(
             question=question,
             results=retrieved,
+            summary=summary,
+            conversation_history=conversation_history or [],
         )
 
         llm_response = self.llm.generate(prompt)

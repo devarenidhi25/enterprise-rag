@@ -46,3 +46,5 @@ class Document(BaseModel):
     metadata: DocumentMetadata
 
     extra: dict[str, Any] = Field(default_factory=dict)
+
+    document_id: str | None = None

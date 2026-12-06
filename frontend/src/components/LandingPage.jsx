@@ -1,86 +1,13 @@
-import { ArrowRight, FileSearch, ShieldCheck, UploadCloud } from "lucide-react";
+import { useState } from "react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, FileText, Search, ShieldCheck, Sparkles, Upload } from "lucide-react";
 
-const SUPPORTED_FORMATS = [".pdf", ".docx", ".txt", ".md", ".csv", ".html"];
-
-export function LandingPage({ onOpenWorkspace }) {
-  return (
-    <section aria-labelledby="hero-heading">
-      <div className="landing-hero">
-        <div className="eyebrow">Local-First Retrieval-Augmented Generation</div>
-        <h1 id="hero-heading" className="hero-title">
-          Grounded answers from your enterprise documents.
-        </h1>
-        <p className="hero-description">
-          Upload internal documents, retrieve semantically relevant passages from Qdrant, and
-          generate verifiable answers with local LLM inference—complete with source citations
-          and passage scores.
-        </p>
-
-        <div className="hero-actions">
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={onOpenWorkspace}
-          >
-            <UploadCloud size={18} aria-hidden="true" />
-            Upload documents
-            <ArrowRight size={16} aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={onOpenWorkspace}
-          >
-            Open Q&amp;A workspace
-          </button>
-        </div>
-      </div>
-
-      <div className="feature-grid">
-        <article className="card">
-          <div className="feature-icon" aria-hidden="true">
-            <UploadCloud size={18} />
-          </div>
-          <h2 className="feature-title">Document Ingestion</h2>
-          <p className="feature-text">
-            Send documents directly to the FastAPI backend for storage, text extraction,
-            cleaning, and semantic chunking.
-          </p>
-        </article>
-
-        <article className="card">
-          <div className="feature-icon" aria-hidden="true">
-            <FileSearch size={18} />
-          </div>
-          <h2 className="feature-title">Semantic Retrieval</h2>
-          <p className="feature-text">
-            Query indexed vector embeddings in Qdrant with configurable top-k retrieval to
-            surface the most relevant passages.
-          </p>
-        </article>
-
-        <article className="card">
-          <div className="feature-icon" aria-hidden="true">
-            <ShieldCheck size={18} />
-          </div>
-          <h2 className="feature-title">Source Transparency</h2>
-          <p className="feature-text">
-            Every generated answer is paired with the exact retrieved text chunks, source
-            document names, and similarity scores.
-          </p>
-        </article>
-      </div>
-
-      <div className="formats-bar">
-        <span className="formats-label">Supported document loaders in the backend:</span>
-        <div className="format-tags" aria-label="Supported file formats">
-          {SUPPORTED_FORMATS.map((ext) => (
-            <span key={ext} className="format-tag">
-              {ext}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
+export function LandingPage({onOpenWorkspace,onLogin,onRegister}){const [sample,setSample]=useState(0);const demos=[{q:"What are the key priorities in this proposal?",title:"A clear view of the evidence.",intro:"The proposal focuses on three priorities:",bullets:["Reduce operational complexity.","Improve data access across teams.","Establish measurable outcomes."],file:"Strategic_Proposal.pdf"},{q:"Where can I verify the recommendation?",title:"Follow the source, not a guess.",intro:"The recommendation is supported by the following passage:",bullets:["The report names a phased rollout.","It cites a target of 90 days.","The decision owner is listed in the appendix."],file:"Implementation_Brief.pdf"}];const demo=demos[sample];return <div className="landing-page" id="top">
+  <section className="hero-stage"><div className="hero-grid"/><div className="hero-glow glow-a"/><div className="hero-glow glow-b"/>
+    <div className="hero-copy reveal"><p className="hero-kicker"><span/> PRIVATE DOCUMENT INTELLIGENCE</p><h1>Find the signal<br/>in your <em>knowledge.</em></h1><p className="hero-lede">Bring your documents into focus. Ask precise questions and get grounded answers, with the source evidence to back them up.</p><div className="hero-buttons"><button className="hero-primary" onClick={onRegister}>Start a conversation <ArrowRight size={16}/></button><button className="hero-secondary" onClick={onLogin}>Sign in <ArrowUpRight size={15}/></button></div><div className="hero-proof"><ShieldCheck size={15}/> Local models. Private documents. Verifiable answers.</div></div>
+    <div className="preview-stage reveal-delay"><div className="preview-halo"/><div className="preview-window"><div className="preview-top"><div className="window-dots"><i/><i/><i/></div><span>ILLUSTRATIVE PREVIEW</span><span className="preview-status"><b/> GROUNDED</span></div><div className="preview-body"><div className="preview-question">{demo.q}</div><div className="preview-response"><div className="response-symbol"><Sparkles size={15}/></div><div><div className="response-title">{demo.title}</div><p>{demo.intro}</p><ul>{demo.bullets.map((b,i)=><li key={i}><Check size={13}/>{b}</li>)}</ul><span className="source-pill"><FileText size={12}/>{demo.file}<i/> Page 04</span></div></div><div className="preview-input"><button onClick={()=>setSample(s=>(s+1)%demos.length)}>Try another example</button><span className="input-arrow"><ArrowRight size={14}/></span></div></div></div><div className="preview-note"><span className="note-line"/>Illustrative interaction · answers grounded in source material</div></div>
+    <button className="scroll-cue" onClick={()=>document.getElementById("capabilities")?.scrollIntoView({behavior:"smooth"})}>SCROLL TO EXPLORE <ArrowDown size={14}/></button>
+  </section>
+  <section className="capabilities-section" id="capabilities"><div className="section-heading"><p className="section-kicker">A BETTER WAY TO ASK</p><h2>Your information,<br/><em>in context.</em></h2><p>Move from scattered files to a confident answer, without losing sight of where it came from.</p></div><div className="capability-grid"><article className="capability-card"><div className="capability-icon"><Upload size={18}/></div><span>01 / INGEST</span><h3>Bring knowledge together.</h3><p>Upload the documents your team relies on and prepare them for semantic search.</p><div className="capability-orbit orbit-one"/></article><article className="capability-card"><div className="capability-icon"><Search size={18}/></div><span>02 / RETRIEVE</span><h3>Find the relevant detail.</h3><p>Search by meaning, then trace each answer to the passages that informed it.</p><div className="capability-orbit orbit-two"/></article><article className="capability-card"><div className="capability-icon"><ShieldCheck size={18}/></div><span>03 / UNDERSTAND</span><h3>Keep evidence close.</h3><p>Ask follow-up questions in context and see the source behind every response.</p><div className="capability-orbit orbit-three"/></article></div></section>
+  <section className="workflow-band" id="workflow"><div><p className="section-kicker">BUILT FOR CLARITY</p><h2>Answers with<br/><em>a paper trail.</em></h2></div><div className="workflow-copy"><p>Each conversation stays connected to its documents. The result is a focused workspace where answers are useful, explainable, and easy to revisit.</p><button onClick={onOpenWorkspace}>Explore your workspace <ArrowRight size={15}/></button></div><div className="workflow-light"/></section>
+  <footer className="landing-footer"><a className="landing-brand" href="#top"><span className="brand-mark"><Sparkles size={16}/></span><span>ENTERPRISE <b>RAG</b></span></a><span>Private knowledge. Clear answers.</span><button onClick={onOpenWorkspace}>Open workspace <ArrowUpRight size={15}/></button></footer>
+</div>;}

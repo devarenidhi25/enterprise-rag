@@ -16,7 +16,7 @@ class ContextBuilder:
     def __init__(
         self,
         max_context_chars: int = 3000,
-        min_score: float = 0.40,
+        min_score: float = 0.30,
     ):
         self.max_context_chars = max_context_chars
         self.min_score = min_score
@@ -46,20 +46,11 @@ class ContextBuilder:
 
             seen.add(result.text)
 
-            block = f"""
-==================================================
-Result {rank}
-
-Source Document : {result.source_document}
-
-Chunk ID        : {result.chunk_id}
-
-Similarity      : {result.score:.3f}
-
-Content
---------
-{result.text}
-""".strip()
+            citation = f"[{result.source_document}"
+            if result.page_number is not None: citation += f", p. {result.page_number}"
+            citation += "]"
+            if result.section: citation += f" (section: {result.section})"
+            block = f"[Evidence {rank}; citation: {citation}]\n{result.text}".strip()
 
             if current_size + len(block) > self.max_context_chars:
                 break

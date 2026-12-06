@@ -24,3 +24,7 @@ class Chunk(BaseModel):
     source_document: str
 
     page_number: int | None = None
+
+    section: str | None = None
+
+    document_id: str | None = None

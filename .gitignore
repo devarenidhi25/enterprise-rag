@@ -41,6 +41,8 @@ data/cache/
 data/embeddings/
 data/chunks/
 data/processed/
+data/*.db
+data/*.sqlite
 
 # Vector DB
 qdrant_storage/
@@ -60,4 +62,6 @@ ollama/
 frontend/node_modules/
 frontend/dist/
 npm-debug.log*frontend/node_modules/
+frontend/node_modules/
 frontend/dist/
+npm-debug.log*

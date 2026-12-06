@@ -36,6 +36,7 @@ class PDFLoader(BaseLoader):
                 empty_pages += 1
 
         text = "\n".join(page_texts)
+        page_records = [{"page_number": index + 1, "text": page_text} for index, page_text in enumerate(page_texts)]
 
         metadata = pdf.metadata
 
@@ -60,5 +61,6 @@ class PDFLoader(BaseLoader):
             extra={
                 "empty_pages": empty_pages,
                 "page_texts": page_texts,
+                "pages": page_records,
             }
         )
