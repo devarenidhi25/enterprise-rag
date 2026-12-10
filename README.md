@@ -1,187 +1,140 @@
 # Enterprise RAG
 
-A local document question-answering application. Users upload documents, attach them to conversations, and ask questions answered from retrieved passages with source citations. The frontend is React, the API is FastAPI, application data is stored in SQLite, vectors are stored in Qdrant, and generation runs locally through Ollama.
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white) ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi&logoColor=white) ![Qdrant](https://img.shields.io/badge/Vector%20DB-Qdrant-DC244C) ![Ollama](https://img.shields.io/badge/Inference-Ollama-black)
 
-## Architecture
+Enterprise RAG is a local-first document question-answering application. It turns uploaded files into a searchable knowledge base and uses retrieved passages to generate cited answers. The project demonstrates an end-to-end retrieval-augmented generation system, from document ingestion and vector search to a persistent conversational interface.
 
-```text
-React + Vite (localhost:5173)
-        │ HTTP requests, session cookie, CSRF header
-        ▼
-FastAPI (localhost:8000)
-  ├─ Authentication: password sessions and optional Google/Microsoft OAuth
-  ├─ SQLite + SQLAlchemy: users, sessions, documents, conversations, messages
-  ├─ Ingestion: file loaders → text extraction → metadata-aware chunks → embeddings
-  └─ RAG: document-scoped Qdrant retrieval → evidence prompt → Ollama response
-        │                                      │
-        ▼                                      ▼
-   Local files                              Qdrant
-                                             Ollama
+## Overview
+
+Documents often contain useful information spread across pages and sections, making manual search slow. Enterprise RAG provides a conversational interface for asking questions across selected documents while keeping inference and core data services self-hosted locally.
+
+## Proposed solution and features
+
+- Ingest PDF, DOCX, TXT, Markdown, CSV, and HTML files.
+- Extract text, retain page/section metadata when available, chunk content, and generate a document summary.
+- Create dense embeddings and index chunks in Qdrant for semantic retrieval.
+- Scope search to documents attached to a conversation and return evidence with source citations.
+- Generate answers through a locally served Ollama model, with recent conversation context.
+- Persist users, sessions, owned documents, conversations, and messages in SQLite.
+- Provide password-based authentication and optional Google and Microsoft sign-in.
+- Use a React chat workspace for document upload and conversational Q&A.
+
+## System architecture
+
+```mermaid
+flowchart LR
+  U[User] -->|Browser| FE[React + Vite]
+  FE -->|HTTP, session cookie, CSRF header| API[FastAPI]
+  API --> AUTH[Authentication and ownership checks]
+  API --> DB[(SQLite / SQLAlchemy)]
+  FE -->|Document upload| ING[Document loaders]
+  API --> ING
+  ING --> EXT[Text extraction and metadata]
+  EXT --> CH[Recursive chunking]
+  CH --> EMB[Sentence Transformers embeddings]
+  EMB -->|Chunk vectors and payloads| Q[(Qdrant)]
+  API -->|Question + selected document IDs| RET[Document-scoped retrieval]
+  RET --> Q
+  RET --> CTX[Evidence and prompt construction]
+  CTX --> LLM[Ollama local model]
+  LLM --> API
+  API --> DB
+  API -->|Cited answer and history| FE
 ```
 
-SQLite stores account, session, document ownership, conversation, and message metadata. Uploaded originals and processed manifests are stored under `data/`. Qdrant stores embedded chunk vectors and their retrieval metadata. Retrieval is filtered by document ID and conversations can only attach documents owned by their user.
+## Technical workflow
 
-## Features
+### Ingestion and indexing
 
-- PDF, DOCX, TXT, Markdown, CSV, and HTML document ingestion.
-- Page/section metadata, document-level summaries, semantic retrieval, and source citations where available.
-- Document-scoped question answering with recent conversation context and insufficient-evidence handling.
-- Persistent conversations and messages, including create, resume, rename, and delete operations.
-- Email/password accounts with scrypt password hashing, HTTP-only session cookies, expiration, logout invalidation, and CSRF protection.
-- Optional Google and Microsoft OAuth. OAuth identities use verified/provider account email to find or create the local account.
-- Responsive React chat interface with upload progress and Markdown answer rendering.
+The upload endpoint selects a loader by file extension. PDF, DOCX, plain text, Markdown, CSV, and HTML loaders extract document text. The recursive text splitter divides it into overlapping chunks; page and section metadata are retained where the loader provides them. Sentence Transformers encodes chunks using `BAAI/bge-small-en-v1.5` (384 dimensions). Qdrant stores these vectors with document ID, filename, chunk text, page, and section payload fields. A summary is generated at ingestion and stored for broad document overview queries.
 
-## Technologies
+### Retrieval and response generation
 
-Python 3.11, FastAPI, SQLAlchemy, SQLite, React 18, Vite, Qdrant, Ollama, Sentence Transformers (`BAAI/bge-small-en-v1.5`), PyMuPDF, python-docx, BeautifulSoup, LangChain text splitters, and Docker Compose for Qdrant.
+For a question, the backend embeds the query and searches Qdrant using the conversation's attached document IDs as filters. The context builder filters weak results, removes duplicate text, applies a context-size limit, and formats source metadata for citations. The prompt includes the question, relevant evidence, and a bounded amount of recent conversation history. Ollama generates the response; factual claims are instructed to cite evidence, and unsupported questions should receive an explicit insufficient-evidence response. For overview queries with a stored summary, the chain can use that summary without performing a redundant vector lookup.
 
-## Local setup
+## Technology stack
 
-### 1. Python environment
+| Area | Technologies | Purpose |
+|---|---|---|
+| Frontend | React 18, Vite, JavaScript, CSS | Landing page, authentication, upload, chat, and Markdown answers |
+| API | Python 3.11, FastAPI, Pydantic, Uvicorn | HTTP endpoints and application orchestration |
+| Persistence | SQLite, SQLAlchemy | Accounts, sessions, document metadata, conversations, messages |
+| Embeddings | Sentence Transformers, `BAAI/bge-small-en-v1.5` | Dense vector representations for chunks and queries |
+| Vector search | Qdrant | Similarity search and document-filtered retrieval |
+| Generation | Ollama, configurable local LLM | Evidence-grounded answer generation and document summaries |
+| Processing | PyMuPDF, python-docx, BeautifulSoup, LangChain text splitters | Text extraction and recursive chunking |
+| Local services | Docker Compose | Runs the Qdrant service consistently |
 
-From the repository root, create or activate your Conda environment and install dependencies:
+## Installation and setup
 
-```bat
+### Prerequisites
+
+- Git
+- Python 3.11
+- Node.js and npm
+- Docker Desktop (for Qdrant)
+- Ollama, plus enough local memory for the selected model
+
+### 1. Clone and configure
+
+```bash
+git clone <repository-url>
+cd enterprise-rag
+```
+
+Create and activate an environment, then install backend dependencies:
+
+```bash
 conda create -n enterprise-rag python=3.11
 conda activate enterprise-rag
 python -m pip install -r requirements.txt
-python -m pip install pytest
 ```
 
-The API creates/updates its SQLite schema at startup. The additive `full_name` migration preserves existing accounts and conversations.
+Copy `.env.example` to `.env`. The defaults target local Qdrant and Ollama. Change `LLM_MODEL` if you want to use a different model; do not commit `.env` or secrets.
 
-### 2. Environment configuration
+### 2. Start Qdrant and Ollama
 
-Copy `.env.example` to `.env` and adjust settings if needed. Important local defaults include:
-
-```env
-QDRANT_HOST=localhost
-QDRANT_PORT=6333
-LLM_PROVIDER=ollama
-LLM_MODEL=qwen3:8b
-```
-
-Do not commit `.env` or OAuth client secrets.
-
-### 3. Start Qdrant
-
-Docker is used to run the Qdrant vector database; it is not required for the frontend, FastAPI, SQLite, or Ollama.
-
-```bat
+```bash
 docker compose up -d qdrant
-```
-
-Qdrant HTTP API is available at `http://localhost:6333`.
-
-### 4. Start Ollama
-
-Install Ollama for your operating system, start its local service, and pull the model configured in `.env`:
-
-```bat
 ollama serve
 ```
 
-In another terminal:
+In another terminal, download the model specified by `LLM_MODEL` (the example configuration uses `qwen3:8b`):
 
-```bat
+```bash
 ollama pull qwen3:8b
 ```
 
-If `.env` specifies another model, pull that model instead.
-
-### 5. Start the backend and frontend
+### 3. Start the application
 
 Terminal 1, from the repository root:
 
-```bat
+```bash
 conda activate enterprise-rag
 python -m uvicorn app.main:app --reload
 ```
 
 Terminal 2:
 
-```bat
+```bash
 cd frontend
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. FastAPI interactive API documentation is at `http://localhost:8000/docs`.
+Open `http://localhost:5173`. The API runs at `http://localhost:8000`; interactive API docs are available at `/docs`.
 
-## Optional OAuth setup
+### Optional OAuth providers
 
-The application can run with email/password authentication without OAuth credentials. To enable a provider, register a web application with that provider, configure the callback URI below, and add the settings to `.env`.
-
-### Google
-
-Create a Google OAuth web client and register:
+Email/password authentication works without provider credentials. To enable social sign-in, register OAuth web applications and add their client ID and secret to `.env`. Configure the exact local callback URLs:
 
 ```text
-http://localhost:8000/auth/google/callback
+Google:    http://localhost:8000/auth/google/callback
+Microsoft: http://localhost:8000/auth/microsoft/callback
 ```
 
-Set:
+Set `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REDIRECT_URI`, `MICROSOFT_CLIENT_ID`, `MICROSOFT_CLIENT_SECRET`, `MICROSOFT_TENANT_ID`, and `MICROSOFT_REDIRECT_URI` as appropriate. Use placeholders only in shared configuration; never commit real credentials. Production OAuth requires matching HTTPS callback URLs.
 
-```env
-GOOGLE_CLIENT_ID=...
-GOOGLE_CLIENT_SECRET=...
-GOOGLE_REDIRECT_URI=http://localhost:8000/auth/google/callback
-FRONTEND_URL=http://localhost:5173
-```
+## Application preview
 
-### Microsoft Entra ID
-
-Create an Entra app registration, add a **Web** redirect URI:
-
-```text
-http://localhost:8000/auth/microsoft/callback
-```
-
-Create a client secret and set:
-
-```env
-MICROSOFT_CLIENT_ID=...
-MICROSOFT_CLIENT_SECRET=...
-MICROSOFT_TENANT_ID=common
-MICROSOFT_REDIRECT_URI=http://localhost:8000/auth/microsoft/callback
-FRONTEND_URL=http://localhost:5173
-```
-
-`common` accepts supported work/school and personal Microsoft accounts; use your tenant ID to restrict sign-in to a tenant. Restart FastAPI after changing OAuth settings. Production deployments must use HTTPS and register exact production callback URLs; protect secrets and configure secure cookies for the deployed origin.
-
-## API overview
-
-All application routes are served by FastAPI at `http://localhost:8000`.
-
-| Area | Routes |
-|---|---|
-| Health | `GET /health` |
-| Authentication | `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET /auth/csrf`, `POST /auth/logout` |
-| OAuth | `GET /auth/google`, `GET /auth/google/callback`, `GET /auth/microsoft`, `GET /auth/microsoft/callback` |
-| Documents | `POST /upload` |
-| Conversations | `GET/POST /conversations`, `GET/PATCH/DELETE /conversations/{id}`, `PUT /conversations/{id}/documents`, `POST /conversations/{id}/messages` |
-
-The browser sends the HTTP-only session cookie automatically with credentialed API requests. JavaScript cannot read that cookie. Mutating authenticated requests also include the session's CSRF token in `X-CSRF-Token`.
-
-## Tests and RAG evaluation
-
-Run the unit and API integration tests from the repository root:
-
-```bat
-conda activate enterprise-rag
-python -m pytest tests/test_phase1_rag.py tests/test_phase2_api.py -v
-```
-
-The RAG evaluation requires Qdrant, Ollama, the configured model, and local evaluation documents:
-
-```bat
-docker compose up -d qdrant
-ollama pull qwen3:8b
-python scripts/evaluate.py
-```
-
-The script writes detailed case results to `data/evaluation/latest_results.json` and aggregate metrics to `data/evaluation/evaluation_report.md`. It reports LLM-judge estimates (faithfulness, relevance, factual correctness, context precision/recall), a dataset term-hit context recall proxy, and response latency. Review individual answers and contexts; small local evaluation sets and model judges are indicative, not definitive. Do not compare latency runs unless they use the same model, hardware, dataset, and similar warm/cold conditions.
-
-## Data and secrets
-
-Do not commit `.env`, OAuth secrets, local SQLite databases, Qdrant storage, model caches, or personal uploaded documents. The repository ignore rules exclude common generated files; review `git status` before committing data under `data/`.
+No application screenshots are currently tracked in the repository. Add screenshots here when public-safe captures are available.
