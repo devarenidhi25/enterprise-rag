@@ -54,6 +54,12 @@ class RAGChain:
             manifest = PROCESSED_DIR / f"{document_id}.json"
             if manifest.exists():
                 summary = json.loads(manifest.read_text(encoding="utf-8")).get("summary")
+        # Overview summaries are whole-document evidence. Avoid a redundant embedding/Qdrant
+        # lookup for these broad requests; factual questions still use scoped retrieval.
+        q = question.lower().strip()
+        overview = any(p in q for p in ("overview", "summarize", "summary", "what is this document about", "what's this document about", "describe this document", "main points"))
+        if summary and overview:
+            retrieved = []
         prompt = self.prompt_builder.build(
             question=question,
             results=retrieved,

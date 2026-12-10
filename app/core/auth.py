@@ -24,7 +24,7 @@ def get_current_user(request:Request):
         if request.method not in ("GET","HEAD","OPTIONS"):
             csrf=request.headers.get("X-CSRF-Token")
             if not csrf or not secrets.compare_digest(csrf,row.csrf_token): raise HTTPException(403,"Invalid or missing CSRF token")
-        return {"id":user.id,"email":user.email}
+        return {"id":user.id,"email":user.email,"full_name":user.full_name}
 def require_csrf(request:Request):
     if request.method in ("GET","HEAD","OPTIONS"): return
     token=request.headers.get("X-CSRF-Token")

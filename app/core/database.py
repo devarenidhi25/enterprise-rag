@@ -1,7 +1,7 @@
 import hashlib, secrets, os
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from sqlalchemy import create_engine, String, DateTime, ForeignKey, Text, Table, Column
+from sqlalchemy import create_engine, String, DateTime, ForeignKey, Text, Table, Column, inspect, text
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship, sessionmaker
 from app.core.paths import PROJECT_ROOT
 
@@ -20,6 +20,7 @@ class User(Base):
     id: Mapped[str]=mapped_column(String, primary_key=True, default=lambda:secrets.token_hex(16))
     email: Mapped[str]=mapped_column(String, unique=True, index=True)
     password_hash: Mapped[str]=mapped_column(String)
+    full_name: Mapped[str|None]=mapped_column(String, nullable=True)
     created_at: Mapped[datetime]=mapped_column(DateTime, default=lambda:datetime.now(timezone.utc))
 
 class Session(Base):
@@ -55,7 +56,13 @@ class Message(Base):
     content: Mapped[str]=mapped_column(Text)
     created_at: Mapped[datetime]=mapped_column(DateTime, default=lambda:datetime.now(timezone.utc))
 
-def init_db(): Base.metadata.create_all(engine)
+def init_db():
+    Base.metadata.create_all(engine)
+    # Lightweight, repeatable SQLite migration; existing users/history remain untouched.
+    with engine.begin() as connection:
+        columns = {column["name"] for column in inspect(connection).get_columns("users")}
+        if "full_name" not in columns:
+            connection.execute(text("ALTER TABLE users ADD COLUMN full_name VARCHAR"))
 def get_db():
     db=SessionLocal()
     try: yield db

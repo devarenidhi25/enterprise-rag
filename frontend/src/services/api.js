@@ -24,7 +24,7 @@ async function request(path, options = {}) {
 export async function checkHealth() { return request("/health"); }
 export async function currentUser() { const user = await request("/auth/me"); await refreshCsrf(); return user; }
 async function refreshCsrf() { const data = await request("/auth/csrf"); csrfToken = data.csrf_token; return csrfToken; }
-export async function authenticate(mode, email, password) { const user = await request(`/auth/${mode}`, { method: "POST", body: JSON.stringify({ email, password }) }); await refreshCsrf(); return user; }
+export async function authenticate(mode, email, password, full_name) { const user = await request(`/auth/${mode}`, { method: "POST", body: JSON.stringify({ email, password, ...(mode === "register" ? {full_name} : {}) }) }); await refreshCsrf(); return user; }
 export async function logout() { try { await request("/auth/logout", { method: "POST" }); } finally { csrfToken = null; } }
 export const listConversations = () => request("/conversations");
 export const listDocuments = () => request("/conversations/documents");
